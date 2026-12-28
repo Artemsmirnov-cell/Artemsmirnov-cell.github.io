@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09080f">
+  <meta name="description" content="WEBCRAFT — создание сайтов, которые выделяют ваш бизнес и приводят клиентов.">
+  <title>WEBCRAFT — сайты, которые работают на вас</title>
+  <style>
+    :root {
+      --bg: #09080f;
+      --panel: #12101c;
+      --panel-2: #181426;
+      --text: #f7f4ff;
+      --muted: #aaa4bd;
+      --purple: #9b6cff;
+      --purple-2: #7442e8;
+      --line: rgba(255,255,255,.09);
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% 4%, rgba(116,66,232,.18), transparent 34rem),
+        radial-gradient(ellipse at 5% 38%, rgba(91,48,171,.12), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9,8,15,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .12em; }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 12px; display: grid; place-items: center;
+      color: white; font-size: 17px; font-weight: 900;
+      background: linear-gradient(145deg, #b18aff, #6735d7);
+      box-shadow: 0 7px 25px rgba(139,91,255,.32);
+    }
+    .brand span:last-child { font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle { display: none; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 999px; padding: 13px 20px;
+      color: white; font-size: 13px; font-weight: 750; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(110deg, #a77aff, #7544e8); box-shadow: 0 10px 28px rgba(117,68,232,.27); }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(117,68,232,.42); }
+    .btn-ghost { border-color: var(--line); background: rgba(255,255,255,.035); }
+    .btn-ghost:hover { border-color: rgba(174,137,255,.55); background: rgba(155,108,255,.08); }
+    .hero { padding: 104px 0 84px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 64px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: #c9b5ff;
+      border: 1px solid rgba(169,128,255,.25); background: rgba(137,91,230,.09);
+      border-radius: 999px; padding: 8px 13px; font-size: 11px; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ad86ff; box-shadow: 0 0 14px #ad86ff; }
+    h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.055em; margin: 24px 0 22px; max-width: 720px; }
+    .gradient-text { background: linear-gradient(100deg, #fff 5%, #c3a6ff 58%, #8d5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 16px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-note { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 34px; color: #d1cbdc; font-size: 12px; }
+    .hero-note span { display: flex; align-items: center; gap: 8px; }
+    .check { color: #b69aff; font-weight: 900; }
+    .showcase { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .glow { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: #7d4be6; filter: blur(100px); opacity: .22; }
+    .browser {
+      position: relative; width: min(100%, 470px); border: 1px solid rgba(255,255,255,.15);
+      background: linear-gradient(145deg, rgba(33,27,51,.96), rgba(15,13,23,.96));
+      border-radius: 18px; padding: 13px; box-shadow: 0 35px 100px rgba(0,0,0,.5), 0 0 70px rgba(133,87,255,.14);
+      transform: rotate(2deg);
+    }
+    .browser-top { display: flex; align-items: center; gap: 6px; padding: 3px 4px 13px; border-bottom: 1px solid var(--line); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #514a61; }
+    .address { height: 20px; flex: 1; margin-left: 9px; border-radius: 6px; background: rgba(255,255,255,.05); }
+    .mock-site { min-height: 300px; padding: 22px; border-radius: 11px; margin-top: 12px; overflow: hidden; background: linear-gradient(145deg, #21183c, #100e1a 72%); }
+    .mock-nav { display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: #c9c0da; }
+    .mock-logo { font-size: 10px; font-weight: 900; letter-spacing: .13em; color: white; }
+    .mock-pill { border: 1px solid rgba(255,255,255,.2); padding: 5px 8px; border-radius: 20px; }
+    .mock-title { font-size: 31px; line-height: 1.05; letter-spacing: -.05em; font-weight: 850; max-width: 245px; margin: 42px 0 11px; }
+    .mock-sub { color: #b4a9c8; font-size: 9px; max-width: 210px; }
+    .mock-cta { display: inline-block; margin-top: 17px; padding: 8px 12px; border-radius: 20px; font-size: 8px; font-weight: 800; background: linear-gradient(100deg, #a77aff, #7140e2); }
+    .mock-orb { position: absolute; right: 40px; bottom: 60px; width: 125px; height: 125px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #d7c3ff, #925bff 35%, #3c1b83 72%); box-shadow: 0 0 50px rgba(151,99,255,.5); }
+    .float-card { position: absolute; padding: 13px 16px; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; background: rgba(24,20,37,.9); backdrop-filter: blur(12px); box-shadow: 0 15px 40px rgba(0,0,0,.3); }
+    .float-card strong { display: block; font-size: 15px; }
+    .float-card small { color: var(--muted); font-size: 10px; }
+    .float-one { top: 32px; right: -3px; }
+    .float-two { bottom: 27px; left: -20px; }
+    .section { padding: 82px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .kicker { color: #b99aff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
+    .section-desc { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .service-card {
+      min-height: 235px; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(150deg, rgba(28,24,42,.9), rgba(17,15,25,.85));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(169,128,255,.42); }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; color: #cdb8ff; background: rgba(151,104,255,.13); font-size: 20px; }
+    .service-card h3 { margin: 22px 0 9px; font-size: 17px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .portfolio-wrap { border: 1px solid var(--line); border-radius: 28px; padding: 25px; background: rgba(17,15,25,.55); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter {
+      border: 1px solid var(--line); color: var(--muted); background: transparent; padding: 8px 13px;
+      border-radius: 999px; font-size: 11px; cursor: pointer;
+    }
+    .filter.active, .filter:hover { color: white; border-color: rgba(169,128,255,.55); background: rgba(155,108,255,.13); }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project { overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #151220; }
+    .project[hidden] { display: none; }
+    .project-art { min-height: 190px; padding: 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .art-shop { background: linear-gradient(135deg, #39245c, #171124 75%); }
+    .art-landing { background: linear-gradient(135deg, #1d3850, #101722 75%); }
+    .art-company { background: linear-gradient(135deg, #46352c, #191411 75%); }
+    .art-portfolio { background: linear-gradient(135deg, #3b294d, #17121e 75%); }
+    .art-label { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+    .art-title { max-width: 210px; font-size: 26px; line-height: 1.02; font-weight: 850; letter-spacing: -.04em; }
+    .art-shape { position: absolute; width: 145px; height: 145px; border-radius: 50%; right: -20px; bottom: -34px; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.8), rgba(174,129,255,.75) 25%, rgba(91,48,171,.1) 70%); opacity: .85; }
+    .art-landing .art-shape { background: radial-gradient(circle at 30% 25%, #c3eaff, #3b9dd5 35%, rgba(20,69,105,.1) 72%); }
+    .art-company .art-shape { background: radial-gradient(circle at 30% 25%, #ffe1b2, #c17a3d 35%, rgba(105,56,25,.1) 72%); }
+    .project-info { padding: 17px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .project-info strong { display: block; font-size: 13px; }
+    .project-info small { color: var(--muted); font-size: 10px; }
+    .project-arrow { color: #c4aaff; font-size: 20px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; align-items: stretch; }
+    .price-card { position: relative; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: rgba(20,17,30,.8); }
+    .price-card.featured { border-color: rgba(166,124,255,.65); background: linear-gradient(155deg, rgba(74,48,117,.42), rgba(20,17,30,.92) 55%); box-shadow: 0 18px 55px rgba(91,53,165,.13); }
+    .popular { position: absolute; top: 18px; right: 18px; padding: 6px 9px; border-radius: 20px; background: rgba(164,120,255,.17); color: #d8c6ff; font-size: 9px; font-weight: 800; }
+    .price-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .price-card p { color: var(--muted); font-size: 12px; min-height: 38px; margin: 0; }
+    .price { margin: 22px 0; font-size: 31px; letter-spacing: -.05em; font-weight: 850; }
+    .price span { color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    .price-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 11px; color: #d6d1df; font-size: 11px; }
+    .price-list li:before { content: "✓"; color: #b99aff; margin-right: 9px; }
+    .price-card .btn { width: 100%; }
+    .note { color: var(--muted); font-size: 11px; margin-top: 16px; }
+    .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+    .why-panel { padding: 30px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, rgba(39,29,60,.8), rgba(16,14,24,.8)); }
+    .why-panel .big { font-size: 55px; line-height: 1; font-weight: 900; letter-spacing: -.07em; background: linear-gradient(90deg, white, #ad86ff); color: transparent; -webkit-background-clip: text; background-clip: text; }
+    .why-panel p { color: var(--muted); font-size: 13px; max-width: 250px; }
+    .why-list { display: grid; gap: 20px; }
+    .why-item { display: flex; gap: 15px; align-items: flex-start; }
+    .why-num { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #cbb5ff; background: rgba(155,108,255,.13); font-size: 12px; font-weight: 800; }
+    .why-item h3 { margin: 0 0 5px; font-size: 14px; }
+    .why-item p { margin: 0; color: var(--muted); font-size: 12px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
+    .step { border-top: 1px solid rgba(172,134,255,.4); padding: 20px 14px 0 0; }
+    .step b { color: #b99aff; font-size: 11px; letter-spacing: .12em; }
+    .step h3 { font-size: 14px; margin: 12px 0 7px; }
+    .step p { color: var(--muted); font-size: 11px; margin: 0; }
+    .contact { padding: 55px; border: 1px solid rgba(174,137,255,.28); border-radius: 28px; background: radial-gradient(ellipse at 90% 10%, rgba(145,91,255,.23), transparent 40%), linear-gradient(120deg, #1d1730, #100e18); display: flex; justify-content: space-between; align-items: center; gap: 35px; }
+    .contact h2 { max-width: 590px; }
+    .contact p { color: var(--muted); max-width: 500px; font-size: 13px; }
+    .contact-actions { display: flex; flex-direction: column; min-width: 190px; gap: 10px; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: white; }
+
+    /* WEBCRAFT motion layer */
+    body::before {
+      content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 20% 30%, rgba(128,78,230,.10), transparent 25%),
+                  radial-gradient(circle at 78% 62%, rgba(88,54,170,.10), transparent 28%);
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes ambientDrift {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) rotate(8deg) scale(1.08); }
+    }
+    .hero .eyebrow { animation: fadeUp .75s both; }
+    .hero h1 { animation: fadeUp .9s .08s both; }
+    .hero-copy { animation: fadeUp .9s .18s both; }
+    .hero-buttons { animation: fadeUp .9s .28s both; }
+    .hero-note { animation: fadeUp .9s .38s both; }
+    .showcase { animation: heroFloatIn 1.1s .12s both; }
+    .browser { animation: browserFloat 6s ease-in-out infinite; }
+    .glow { animation: glowPulse 5s ease-in-out infinite alternate; }
+    .mock-orb { animation: orbFloat 5.5s ease-in-out infinite alternate; }
+    .float-one { animation: cardFloat 4.5s ease-in-out infinite; }
+    .float-two { animation: cardFloat 5.2s ease-in-out infinite reverse; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heroFloatIn { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes browserFloat { 0%,100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-9px); } }
+    @keyframes glowPulse { from { opacity: .14; transform: scale(.88); } to { opacity: .28; transform: scale(1.12); } }
+    @keyframes orbFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(-8px,-12px) scale(1.06); } }
+    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .service-card, .project, .price-card { will-change: transform; }
+    .service-card:hover, .project:hover, .price-card:hover { transform: translateY(-7px); }
+    .btn-primary { position: relative; overflow: hidden; }
+    .btn-primary::after {
+      content: ""; position: absolute; top: -60%; left: -45%; width: 35%; height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+      transform: rotate(22deg); transition: left .65s ease;
+    }
+    .btn-primary:hover::after { left: 125%; }
+    .filter { transition: color .2s, background .2s, border-color .2s, transform .2s; }
+    .filter:active { transform: scale(.96); }
+    .project { transition: opacity .25s ease, transform .25s ease, border-color .25s ease; }
+    .project[hidden] { display: none; }
+    .section-head h2 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 25px; grid-template-columns: 1fr  .85fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { gap: 30px; }
+      .contact { padding: 38px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 68px; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: rgba(12,10,19,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-actions .btn { display: none; }
+      .menu-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: white; cursor: pointer; }
+      .hero { padding: 70px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .showcase { min-height: 330px; margin-top: 4px; }
+      .browser { max-width: 410px; }
+      .mock-site { min-height: 255px; }
+      .mock-title { margin-top: 30px; font-size: 26px; }
+      .mock-orb { width: 95px; height: 95px; right: 30px; bottom: 45px; }
+      .float-one { right: 0; top: 0; }
+      .float-two { left: 0; bottom: 0; }
+      .section { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 14px; }
+      .projects, .pricing-grid { grid-template-columns: 1fr; }
+      .project-art { min-height: 175px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); row-gap: 25px; }
+      .contact { padding: 28px 22px; display: block; }
+      .contact-actions { margin-top: 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 43px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 190px; }
+      .hero-buttons .btn { width: 100%; }
+      .steps { grid-template-columns: 1fr; }
+      .portfolio-wrap { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="WEBCRAFT — на главную">
+        <span class="brand-mark">W</span><span>WEBCRAFT</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Главная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#prices">Цены</a>
+        <a href="#about">О нас</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#contact">Обсудить проект ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Digital-студия WEBCRAFT</div>
+          <h1>Создаём сайты,<br><span class="gradient-text">которые работают</span> на вас</h1>
+          <p class="hero-copy">Разрабатываем современные сайты для бизнеса, экспертов и личных брендов. Продуманный дизайн, понятная структура и внимание к каждой детали.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#contact">Обсудить мой проект <span>↗</span></a>
+            <a class="btn btn-ghost" href="#portfolio">Смотреть работы</a>
+          </div>
+          <div class="hero-note">
+            <span><b class="check">✓</b> Адаптация под смартфоны</span>
+            <span><b class="check">✓</b> Индивидуальный дизайн</span>
+          </div>
+        </div>
+        <div class="showcase" aria-label="Демонстрация дизайна сайта">
+          <div class="glow"></div>
+          <div class="browser">
+            <div class="browser-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="address"></div></div>
+            <div class="mock-site">
+              <div class="mock-nav"><span class="mock-logo">NOVA / STUDIO</span><span>О нас　 Услуги　 Контакты</span><span class="mock-pill">Связаться</span></div>
+              <div class="mock-title">Создаём новое визуальное будущее.</div>
+              <div class="mock-sub">Дизайн и цифровые решения для брендов, которые хотят быть заметными.</div>
+              <span class="mock-cta">Открыть проекты ↗</span>
+              <div class="mock-orb"></div>
+            </div>
+          </div>
+          <div class="float-card float-one"><strong>100% адаптив</strong><small>На любом устройстве</small></div>
+          <div class="float-card float-two"><strong>Ваш стиль — наша работа</strong><small>Дизайн с характером</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Что мы создаём</div><h2>Сайт под вашу задачу</h2></div>
+          <p class="section-desc">От первого впечатления до заявки — каждый элемент сайта помогает рассказать о вас и привести клиента к действию.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">▦</div><h3>Интернет-магазины</h3><p>Удобный каталог, карточки товаров и понятный путь от просмотра до покупки.</p></article>
+          <article class="service-card reveal"><div class="service-icon">↗</div><h3>Лендинги</h3><p>Яркие одностраничные сайты, которые презентуют предложение и собирают заявки.</p></article>
+          <article class="service-card reveal"><div class="service-icon">▤</div><h3>Сайты компаний</h3><p>Солидная презентация бизнеса, услуг, команды и преимуществ вашей компании.</p></article>
+          <article class="service-card reveal"><div class="service-icon">✳</div><h3>Портфолио</h3><p>Персональный сайт, который эффектно показывает ваши проекты и опыт.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Концепты WEBCRAFT</div><h2>Примеры направлений</h2></div>
+          <p class="section-desc">Ниже — демонстрационные концепции оформления. Их можно адаптировать под нишу, стиль и цели вашего проекта.</p>
+        </div>
+        <div class="portfolio-wrap">
+          <div class="filters" role="group" aria-label="Фильтр проектов">
+            <button class="filter active" data-filter="all">Все проекты</button>
+            <button class="filter" data-filter="shop">Магазины</button>
+            <button class="filter" data-filter="landing">Лендинги</button>
+            <button class="filter" data-filter="company">Для бизнеса</button>
+            <button class="filter" data-filter="portfolio">Портфолио</button>
+          </div>
+          <div class="projects">
+            <article class="project reveal" data-category="shop">
+              <div class="project-art art-shop"><span class="art-label">E-commerce / 2026</span><span class="art-title">FORM<br>YOUR STYLE</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>FORM — магазин одежды</strong><small>Интернет-магазин</small></div><span class="project-arrow">↗</span></div>
+            </article>
+            <article class="project reveal" data-category="landing">
+              <div class="project-art art-landing"><span class="art-label">Landing page / 2026</span><span class="art-title">MOVE<br>FORWARD.</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>MOVE — фитнес-проект</strong><small>Продающий лендинг</small></div><span class="project-arrow">↗</span></div>
+            </article>
+            <article class="project reveal" data-category="company">
+              <div class="project-art art-company"><span class="art-label">Corporate / 2026</span><span class="art-title">BUILT<br>TO LAST.</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>FORMA — строительная компания</strong><small>Корпоративный сайт</small></div><span class="project-arrow">↗</span></div>
+            </article>
+            <article class="project reveal" data-category="portfolio">
+              <div class="project-art art-portfolio"><span class="art-label">Personal brand / 2026</span><span class="art-title">IDEAS<br>INTO FORM.</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>Алекс — дизайнер</strong><small>Персональное портфолио</small></div><span class="project-arrow">↗</span></div>
+            </article>
+            <article class="project reveal" data-category="shop">
+              <div class="project-art art-landing"><span class="art-label">E-commerce / 2026</span><span class="art-title">LESS<br>IS MORE.</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>PURE — косметика</strong><small>Интернет-магазин</small></div><span class="project-arrow">↗</span></div>
+            </article>
+            <article class="project reveal" data-category="landing">
+              <div class="project-art art-company"><span class="art-label">Landing page / 2026</span><span class="art-title">MAKE<br>IT HAPPEN.</span><span class="art-shape"></span></div>
+              <div class="project-info"><div><strong>START — онлайн-курс</strong><small>Лендинг продукта</small></div><span class="project-arrow">↗</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Прозрачные условия</div><h2>Выберите свой сайт</h2></div>
+          <p class="section-desc">Четыре понятных тарифа — выберите вариант под свою задачу.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3>Простой сайт</h3><p>Для короткой презентации услуги или проекта.</p>
+            <div class="price">200 ₽ <span>/ сайт</span></div>
+            <ul class="price-list"><li>Одна простая страница</li><li>Основная информация</li><li>Аккуратное оформление</li><li>Версия для смартфонов</li></ul>
+            <a class="btn btn-ghost" href="#contact">Заказать сайт</a>
+          </article>
+          <article class="price-card reveal">
+            <h3>Средний сайт</h3><p>Для проекта с несколькими разделами.</p>
+            <div class="price">500 ₽ <span>/ сайт</span></div>
+            <ul class="price-list"><li>Несколько блоков или страниц</li><li>Более подробное оформление</li><li>Удобная навигация</li><li>Версия для смартфонов</li></ul>
+            <a class="btn btn-ghost" href="#contact">Заказать сайт</a>
+          </article>
+          <article class="price-card featured reveal">
+            <span class="popular">Популярный выбор</span>
+            <h3>Сложный сайт</h3><p>Для сайта с дополнительными функциями.</p>
+            <div class="price">1 000 ₽ <span>/ сайт</span></div>
+            <ul class="price-list"><li>Расширенная структура</li><li>Интерактивные элементы</li><li>Дополнительные функции</li><li>Адаптация под разные экраны</li></ul>
+            <a class="btn btn-primary" href="#contact">Заказать сайт</a>
+          </article>
+          <article class="price-card reveal">
+            <h3>Сложнейший сайт</h3><p>Для большого проекта с индивидуальным функционалом.</p>
+            <div class="price">2 000 ₽ <span>/ сайт</span></div>
+            <ul class="price-list"><li>Сложная структура страниц</li><li>Индивидуальные функции</li><li>Продуманный интерфейс</li><li>Адаптация под разные экраны</li></ul>
+            <a class="btn btn-ghost" href="#contact">Заказать сайт</a>
+          </article>
+        </div>
+        <p class="note">Если я не смогу выполнить заказ, верну вам оплату полностью.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container why-grid">
+        <div class="why-panel reveal">
+          <div class="big">WEB<br>CRAFT.</div>
+          <p>Не просто собираем страницы — создаём цельный цифровой образ вашего проекта.</p>
+        </div>
+        <div>
+          <div class="kicker">Почему WEBCRAFT</div><h2>Красиво — важно.<br>Эффективно — обязательно.</h2>
+          <div class="why-list" style="margin-top:28px">
+            <div class="why-item reveal"><span class="why-num">01</span><div><h3>Дизайн с идеей</h3><p>Не шаблон ради шаблона, а визуальная подача под вашу аудиторию и позиционирование.</p></div></div>
+            <div class="why-item reveal"><span class="why-num">02</span><div><h3>Удобство на каждом экране</h3><p>Продумываем мобильную версию, навигацию и читаемость контента.</p></div></div>
+            <div class="why-item reveal"><span class="why-num">03</span><div><h3>Понятный процесс</h3><p>Согласуем этапы, держим связь и показываем результат по ходу работы.</p></div></div>
+            <div class="why-item reveal"><span class="why-num">04</span><div><h3>Фокус на вашей цели</h3><p>Структура сайта строится вокруг того, что должен сделать посетитель.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">Как мы работаем</div><h2>От идеи до запуска</h2></div><p class="section-desc">Понятные этапы без лишней сложности — вы знаете, что происходит с проектом.</p></div>
+        <div class="steps">
+          <div class="step reveal"><b>ШАГ 01</b><h3>Знакомство</h3><p>Обсуждаем задачу, аудиторию и желаемый результат.</p></div>
+          <div class="step reveal"><b>ШАГ 02</b><h3>Концепция</h3><p>Продумываем структуру, стиль и визуальное направление.</p></div>
+          <div class="step reveal"><b>ШАГ 03</b><h3>Разработка</h3><p>Собираем сайт, наполняем контентом и проверяем адаптивность.</p></div>
+          <div class="step reveal"><b>ШАГ 04</b><h3>Запуск</h3><p>Проводим финальную проверку и готовим сайт к публикации.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <div>
+            <div class="kicker">Есть идея? Давайте обсудим</div>
+            <h2>Ваш следующий сайт начинается здесь.</h2>
+            <p>Напишите нам, расскажите о задаче — поможем выбрать формат сайта и оценить проект.</p>
+          </div>
+          <div class="contact-actions">
+            <!-- Замените ссылку ниже на ваш настоящий профиль Avito -->
+            <a class="btn btn-primary" href="https://www.avito.ru/user/5adcbcad335a129284339f7078132d96/profile" target="_blank" rel="noopener noreferrer">Написать на Avito ↗</a>
+            <!-- Замените адрес ниже на вашу настоящую почту -->
+            <a class="btn btn-ghost" href="mailto:artem.supp.avito@yandex.ru">artem.supp.avito@yandex.ru ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">W</span><span>WEBCRAFT</span></a>
+      <span>© <span id="year"></span> WEBCRAFT. Все права защищены.</span>
+      <div class="footer-links"><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a><a href="#contact">Контакты</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.project').forEach(project => {
+          project.hidden = filter !== 'all' && project.dataset.category !== filter;
+        });
+      });
+    });
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
